@@ -900,3 +900,256 @@ footer h3 {
     text-align: left;
   }
 }
+
+/* --- ONE LEAF -> FOUR TEAS BRANCHING DIAGRAM --- */
+.leaf-origin-note {
+  max-width: 680px;
+  margin: -28px auto 44px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  color: #555e58;
+}
+
+.leaf-tree-root {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding-bottom: 82px;
+}
+
+.leaf-tree-root::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  height: 52px;
+  background: rgba(27, 48, 34, 0.25);
+  transform: translateX(-50%);
+}
+
+.leaf-hero-cutout {
+  width: clamp(150px, 22vw, 240px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 24px rgba(27, 48, 34, 0.14));
+}
+
+.leaf-tree-branches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  padding-top: 32px;
+}
+
+/* Horizontal connector bar linking all 4 branches */
+.leaf-tree-branches::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: rgba(27, 48, 34, 0.25);
+}
+
+.tea-path {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid #eae7dd;
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.tea-path::before {
+  content: "";
+  position: absolute;
+  top: -32px;
+  left: 50%;
+  width: 1px;
+  height: 32px;
+  background: rgba(27, 48, 34, 0.25);
+  transform: translateX(-50%);
+}
+
+/* Bigger leaf/variety showcase frame */
+.tea-path-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+  /* background: #f5f4ee; */
+  /* border: 1px solid #eae7dd; */
+}
+
+.tea-path-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.tea-path:hover .tea-path-media img {
+  transform: scale(1.04);
+}
+
+.oxidation-pill {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: #386641;
+  background: #f5f4ee;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.tea-path-header h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  color: #1b3022;
+  line-height: 1.15;
+}
+
+.tea-path-steps {
+  list-style: none;
+  counter-reset: step;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid rgba(27, 48, 34, 0.1);
+  border-bottom: 1px solid rgba(27, 48, 34, 0.1);
+  padding: 16px 0;
+}
+
+.tea-path-steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 26px;
+}
+
+.tea-path-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f5f4ee;
+  color: #1b3022;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  display: grid;
+  place-items: center;
+}
+
+.tea-path-steps span {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1b3022;
+}
+
+.tea-path-steps small {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  color: #666;
+  line-height: 1.45;
+}
+
+.tea-path-note {
+  margin-top: auto;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  color: #555e58;
+}
+
+.oxidation-spectrum {
+  max-width: 760px;
+  margin: 34px auto 0;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 18px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 1.8px;
+  color: #556b2f;
+}
+
+.spectrum-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #b8c4b0 0%, #6f9a5c 35%, #d4a64a 70%, #6e3b1e 100%);
+}
+
+/* Tablet: 2x2 centered grid */
+@media (max-width: 1024px) {
+  .leaf-tree-branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leaf-tree-branches::before {
+    left: 25%;
+    right: 25%;
+  }
+}
+
+/* Mobile: clean centered single column with spine connectors */
+@media (max-width: 640px) {
+  .leaf-hero-cutout {
+    width: clamp(165px, 48vw, 220px);
+  }
+
+  .leaf-tree-branches {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 28px;
+    padding-top: 0;
+  }
+
+  .leaf-tree-branches::before {
+    display: none;
+  }
+
+  .tea-path {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .tea-path::before {
+    top: -28px;
+    height: 28px;
+  }
+
+  .oxidation-spectrum {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .spectrum-track {
+    width: 100%;
+    max-width: 280px;
+  }
+}
