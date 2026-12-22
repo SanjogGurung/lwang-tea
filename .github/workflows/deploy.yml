@@ -1,0 +1,42 @@
+name: Deploy main and v1 to GitHub Pages
+
+on:
+  push:
+    branches: [main, v1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main into _site
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: _site
+
+      - name: Checkout v1 into _site/v1
+        uses: actions/checkout@v4
+        with:
+          ref: v1
+          path: _site/v1
+
+      - name: Clean git metadata
+        run: rm -rf _site/.git _site/v1/.git
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
