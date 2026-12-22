@@ -102,6 +102,7 @@ nav a:hover {
   width: 100%;
   height: 100vh;
   overflow: hidden;
+  background-color: #121c15; /* Base color during image load */
 }
 
 .slide {
@@ -111,61 +112,145 @@ nav a:hover {
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 1.5s ease-in-out;
+  transition: opacity 1.8s ease-in-out;
   background-size: cover;
-  background-position: center;
+  background-position: center 38%;
+  transform: scale(1.02);
+  transition: opacity 1.8s ease-in-out, transform 10s ease-out;
 }
 
 .slide.active {
   opacity: 1;
+  transform: scale(1);
 }
 
+
+
+/* Keep .hero-overlay light so it doesn't double-darken the graded slides */
+.hero-overlay {
+  background: transparent;
+}
+
+
+/* Cinematic Overlay: Protects text without muddying image clarity */
 .hero-overlay {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.55) 100%);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  color: #ffffff;
-  padding: 0 20px;
+  padding: 0 24px;
+  /* Multi-stage gradient: subtle top scrim for navbar, center vignette for text, deep natural base */
+  background: linear-gradient(
+    180deg,
+    rgba(18, 28, 21, 0.45) 0%,
+    rgba(18, 28, 21, 0.25) 25%,
+    rgba(18, 28, 21, 0.42) 50%,
+    rgba(18, 28, 21, 0.62) 80%,
+    rgba(18, 28, 21, 0.75) 100%
+  );
+  z-index: 2;
+}
+
+.hero-content {
+  max-width: 820px;
+  animation: fadeInHero 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.hero-badge {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #d8e2dc;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(4px);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .hero-overlay h1 {
-  font-size: 3.8rem;
-  margin-bottom: 15px;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
+  margin-bottom: 18px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.35);
 }
 
 .hero-overlay p {
-  font-size: 1.15rem;
-  max-width: 700px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(0.95rem, 1.3vw, 1.18rem);
   font-weight: 300;
-  letter-spacing: 1px;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
-  margin-bottom: 30px;
+  line-height: 1.7;
+  letter-spacing: 0.5px;
+  color: #f1f5f2;
+  margin: 0 auto 36px;
+  max-width: 680px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
 .btn-discover {
   display: inline-block;
-  padding: 12px 35px;
-  border: 1px solid #ffffff;
+  padding: 14px 38px;
+  border: 1.5px solid #ffffff;
+  background-color: transparent;
   color: #ffffff;
   text-decoration: none;
   font-size: 0.8rem;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  transition: all 0.4s ease;
+  letter-spacing: 2.5px;
+  border-radius: 2px;
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .btn-discover:hover {
   background-color: #ffffff;
   color: #1b3022;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+@keyframes fadeInHero {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsiveness for small mobile view */
+@media (max-width: 768px) {
+  .hero-overlay {
+    padding: 0 20px;
+  }
+  .hero-badge {
+    font-size: 0.65rem;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+  .hero-overlay p {
+    margin-bottom: 28px;
+  }
+  .btn-discover {
+    padding: 12px 30px;
+    font-size: 0.75rem;
+  }
 }
 
 /* --- SECTIONS --- */
@@ -1216,3 +1301,171 @@ footer h3 {
   background: rgba(27, 48, 34, 0.65);
 }
 
+/* --- CIRCULAR TEA PROCESSING CYCLE (REPLACES .machinery-grid) --- */
+.tea-cycle-section {
+  position: relative;
+}
+
+.tea-cycle-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    "finished plucking wilting"
+    "drying   center   bruising"
+    ".        rolling  .";
+  gap: 36px 28px;
+  align-items: center;
+  justify-items: center;
+}
+
+.step-finished { grid-area: finished; }
+.step-plucking { grid-area: plucking; }
+.step-wilting  { grid-area: wilting; }
+.step-bruising { grid-area: bruising; }
+.step-rolling  { grid-area: rolling; }
+.step-drying   { grid-area: drying; }
+
+/* Center Tea Leaf Hub: stacked image + label below */
+.cycle-center-hub {
+  grid-area: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 240px;
+  min-height: 240px;
+  padding: 20px 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(245, 244, 238, 0.35) 70%);
+  /* border: 1px dashed rgba(27, 48, 34, 0.22); */
+}
+
+.cycle-center-leaf {
+  width: 150px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 12px 20px rgba(27, 48, 34, 0.14));
+}
+
+.cycle-center-label {
+  text-align: center;
+  pointer-events: none;
+}
+
+.cycle-center-label span {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #1b3022;
+  line-height: 1;
+}
+
+.cycle-center-label small {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #386641;
+  margin-top: 4px;
+}
+
+/* Individual Step Card */
+.cycle-step {
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.cycle-img-frame {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #eae7dd;
+  box-shadow: 0 10px 24px rgba(27, 48, 34, 0.05);
+  margin-bottom: 6px;
+}
+
+.cycle-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.cycle-step:hover .cycle-img-frame img {
+  transform: scale(1.04);
+}
+
+.cycle-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #556b2f;
+}
+
+.cycle-step h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #1b3022;
+  line-height: 1.15;
+}
+
+.cycle-step p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #555e58;
+}
+
+/* Tablet: 2-column grid with center hub on top */
+@media (max-width: 900px) {
+  .tea-cycle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "center   center"
+      "plucking wilting"
+      "bruising rolling"
+      "drying   finished";
+    gap: 28px 20px;
+  }
+}
+
+/* Mobile: clean centered vertical flow in order 01 -> 06 */
+@media (max-width: 600px) {
+  .tea-cycle-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "center"
+      "plucking"
+      "wilting"
+      "bruising"
+      "rolling"
+      "drying"
+      "finished";
+    gap: 32px;
+  }
+
+  .cycle-step {
+    max-width: 340px;
+  }
+}

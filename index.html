@@ -35,29 +35,33 @@
     </nav>
   </header>
 
-  <!-- HERO SLIDESHOW -->
-  <div class="hero-slider">
-    <!-- Slide 1: Provided Annapurna Tea Garden Photo -->
-    <div class="slide active" style="background-image: url('Lwang-garden.jpg');"></div>
-    
-    <!-- Slide 2: Mountain Tea Field -->
-    <div class="slide" style="background-image: url('tea_90_view.jpg');"></div>
+ <!-- HERO SLIDESHOW -->
+ <div class="hero-slider">
+  <!-- Slide 1: Provided Annapurna Tea Garden Photo -->
+  <div class="slide active" style="background-image: url('Lwang-garden.jpg');"></div>
+  
+  <!-- Slide 2: Mountain Tea Field -->
+  <div class="slide" style="background-image: url('tea_90_view.jpg');"></div>
 
-    <!-- Slide 3: Mountain Tea Field -->
-    <div class="slide" style="background-image: url('tea_landscape.jpg');"></div>
+  <!-- Slide 3: Mountain Tea Field -->
+  <div class="slide" style="background-image: url('tea_landscape.jpg');"></div>
 
-    <!-- Slide 4: Mountain Tea Field Pluck -->
-    <div class="slide" style="background-image: url('tea_pluck.jpg');"></div>
-    
-    <!-- Slide 5: Fresh Leaves Plucking -->
-    <div class="slide" style="background-image: url('tea_serve.jpg');"></div>
+  <!-- Slide 4: Mountain Tea Field Pluck -->
+  <div class="slide" style="background-image: url('tea_pluck.jpg');"></div>
+  
+  <!-- Slide 5: Fresh Leaves Plucking -->
+  <div class="slide" style="background-image: url('tea_serve.jpg');"></div>
 
-    <div class="hero-overlay">
+  <!-- Enhanced Cinematic Overlay -->
+  <div class="hero-overlay">
+    <div class="hero-content">
       <h1>Fostered in Mt. Machhapuchhre's Breeze</h1>
       <p>Organic high-altitude orthodox tea cultivated at 1,550m in the lap of the world's most breathtaking mountain peak.</p>
       <a href="#products" class="btn-discover">Discover Our Teas</a>
     </div>
   </div>
+</div>
+
 
 <!-- ABOUT SECTION WITH VILLAGE GALLERY -->
 <section id="about">
@@ -231,46 +235,85 @@
   </div>
 </section>
 
-  <!-- Start: Machinery Section -->
-  <section class="bg-tint">
-    <div class="section-header">
-      <h2>Our Processing Machinery</h2>
-      <p>Precision technology behind our artisanal quality</p>
+\<!-- Start: Machinery / Tea Processing Cycle Section -->
+<section id="machinery" class="bg-tint tea-cycle-section">
+  <div class="section-header">
+    <p>From Leaf to Cup</p>
+    <h2>Our Tea Processing Cycle</h2>
+  </div>
+
+  <div class="tea-cycle-grid" aria-label="Six-step tea processing cycle">
+    <!-- Top Left: Finished Product (Step 6) -->
+    <article class="cycle-step step-finished">
+      <div class="cycle-img-frame">
+        <img src="black.png" alt="Finished Lwang Tea">
+      </div>
+      <span class="cycle-num">06</span>
+      <h3>Finished Product</h3>
+      <p>Graded, sealed, and brewed into a fragrant Himalayan cup.</p>
+    </article>
+
+    <!-- Top Center: Plucking (Step 1) -->
+    <article class="cycle-step step-plucking">
+      <div class="cycle-img-frame">
+        <img src="tea_pluck.jpg" alt="Hand Plucking Tea Leaves">
+      </div>
+      <span class="cycle-num">01</span>
+      <h3>Plucking</h3>
+      <p>Tender two leaves and a bud hand-picked at sunrise.</p>
+    </article>
+
+    <!-- Top Right: Wilting / Withering (Step 2) -->
+    <article class="cycle-step step-wilting">
+      <div class="cycle-img-frame">
+        <img src="withering.jpg" alt="Natural Wilting Trays">
+      </div>
+      <span class="cycle-num">02</span>
+      <h3>Wilting</h3>
+      <p>Spread across airy racks to gently reduce leaf moisture.</p>
+    </article>
+
+    <!-- Center: Tea Leaf Hub -->
+    <div class="cycle-center-hub">
+      <img src="tea_leaf.png" alt="Lwang Tea Leaf" class="cycle-center-leaf">
+      <div class="cycle-center-label">
+        <span>Tea</span>
+        <small>Processing</small>
+      </div>
     </div>
 
-    <div class="machinery-grid">
-      <!-- Machine Card 1 -->
-      <div class="machine-card">
-        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80" alt="Tea Leaf Roller Machine">
-        <div class="machine-info">
-          <span class="machine-tag">Processing</span>
-          <h3>Traditional Leaf Roller</h3>
-          <p>Engineered to gently twist tea leaves without tearing, ensuring optimal oxidation and preserving rich, natural aromas.</p>
-        </div>
+    <!-- Bottom Left: Drying (Step 5) -->
+    <article class="cycle-step step-drying">
+      <div class="cycle-img-frame">
+        <img src="drying.avif" alt="Tea Drying Rack and Chamber">
       </div>
+      <span class="cycle-num">05</span>
+      <h3>Drying</h3>
+      <p>Slow-fired to lock in aroma and stop further oxidation.</p>
+    </article>
 
-      <!-- Machine Card 2 -->
-      <div class="machine-card">
-        <img src="https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=800&q=80" alt="Conveyor Dryer System">
-        <div class="machine-info">
-          <span class="machine-tag">Drying & Curing</span>
-          <h3>Thermostatic Conveyor Dryer</h3>
-          <p>Precision temperature-controlled drying chambers designed to uniformly lock in moisture content and preserve flavor purity.</p>
-        </div>
+    <!-- Bottom Center: Rolling (Step 4) -->
+    <article class="cycle-step step-rolling">
+      <div class="cycle-img-frame">
+        <img src="rolling.jpg" alt="Hand and Mechanical Leaf Rolling">
       </div>
+      <span class="cycle-num">04</span>
+      <h3>Rolling</h3>
+      <p>Leaves are twisted carefully to release essential oils.</p>
+    </article>
 
-      <!-- Machine Card 3 -->
-      <div class="machine-card">
-        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Optical Sorting Machine">
-        <div class="machine-info">
-          <span class="machine-tag">Quality Control</span>
-          <h3>Optical Color Sorter</h3>
-          <p>Advanced sensor technology that meticulously separates leaves by grade and color to maintain consistent batch excellence.</p>
-        </div>
+    <!-- Bottom Right: Bruising / Oxidation (Step 3) -->
+    <article class="cycle-step step-bruising">
+      <div class="cycle-img-frame">
+        <img src="bruising.jpg" alt="Bruising and Rolling Drum">
       </div>
-    </div>
-  </section>
-  <!-- End: Machinery Section -->
+      <span class="cycle-num">03</span>
+      <h3>Bruising</h3>
+      <p>Light mechanical tumbling initiates controlled oxidation.</p>
+    </article>
+  </div>
+</section>
+<!-- End: Machinery / Tea Processing Cycle Section -->
 
   <!-- FOUNDER SECTION -->
   <section id="founder">
